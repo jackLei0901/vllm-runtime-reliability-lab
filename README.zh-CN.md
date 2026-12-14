@@ -9,6 +9,15 @@
 - **五分钟无 GPU 复验：** [操作步骤](docs/V0.2_EXTERNAL_TRIAL.md) 可验证归档的 vLLM 案例：`/health` 返回 2xx，但 token 生成停止。复验不重跑原 GPU 实验。
 - **上游引用：** 已合入的 [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) 直接链接了本仓库的 [FP8 验证报告](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) 和复现脚本。这是独立的算子性能案例，不是上面的无进展复验。
 
+## 维护者的上游贡献
+
+以下是 Lab 维护者 [Yuan Lei](https://github.com/jackLei0901) 已合入的上游贡献，与 Lab 本身的发现和使用情况分开列出。
+
+- **分布式失败回收：** [PyTorch #202969](https://github.com/pytorch/pytorch/pull/202969) 在 SymmetricMemory 跨卡资源建立过程中遇到可恢复故障时，清理临时 CUDA 对端资源。正常 rank 无需等到 Store 超时即可报错，失败 rank 保留原始异常。
+- **CUDA 分配回滚与复用：** [PyTorch #201284](https://github.com/pytorch/pytorch/pull/201284) 回滚部分建立的虚拟显存映射；[PyTorch #208167](https://github.com/pytorch/pytorch/pull/208167) 避免页锁定主机内存因向上取整超出单块缓存上限而失去复用机会。回归测试中，上限设为 6 MiB 时，第二次申请 5 MiB 无需新的底层分配。
+- **请求故障隔离：** [vLLM #57696](https://github.com/vllm-project/vllm/pull/57696) 拒绝嵌入数量不符的 encoder cache 命中，仅让受影响的请求报错；EngineCore 仍能完成正常请求。
+- **CPU 推理优化：** [PyTorch #206970](https://github.com/pytorch/pytorch/pull/206970) 加入精确的有符号 INT8 AVX2 回退路径，保留 oneDNN 分派保护条件。在官方 Windows CPU nightly 上与标量路径及 INT64 参考结果做了对照。
+
 相关文档：
 
 - [`DESIGN.zh-CN.md`](DESIGN.zh-CN.md)：详细方案设计与产品候选架构；
