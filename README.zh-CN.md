@@ -3,6 +3,12 @@
 > 当前版本：已发布 [`v0.2.0`](https://github.com/jackLei0901/vllm-runtime-reliability-lab/releases/tag/v0.2.0)
 > 当前定位：可公开安装和复现的研究型 Alpha，不是生产监控产品。
 
+## 快速入口
+
+- **发布版本：** [v0.2.0](https://github.com/jackLei0901/vllm-runtime-reliability-lab/releases/tag/v0.2.0) 包括无进展采集、离线验证和已发布证据的复验。
+- **五分钟无 GPU 复验：** [操作步骤](docs/V0.2_EXTERNAL_TRIAL.md) 可验证归档的 vLLM 案例：`/health` 返回 2xx，但 token 生成停止。复验不重跑原 GPU 实验。
+- **上游引用：** 已合入的 [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) 直接链接了本仓库的 [FP8 验证报告](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) 和复现脚本。这是独立的算子性能案例，不是上面的无进展复验。
+
 相关文档：
 
 - [`DESIGN.zh-CN.md`](DESIGN.zh-CN.md)：详细方案设计与产品候选架构；
@@ -34,7 +40,7 @@ upstream 修复的结论。它不是监控平台，也不是 issue 收集仓库�
 
 | 外部症状 | Lab 得出的结论 | 外部结果与边界 |
 | --- | --- | --- |
-| Flight Recorder 有 rank 0 dump，却没有 rank 1 dump | `producer missing != member missing`：rank 1 仍存活并卡在 `destroy_process_group()`，只是诊断生产者已停止响应 | Lab 发现并提交 [PyTorch #196968](https://github.com/pytorch/pytorch/issues/196968)，形成 C++ 修复 [#197232](https://github.com/pytorch/pytorch/pull/197232)；截至 2026-09-21 两者仍 open |
+| Flight Recorder 有 rank 0 dump，却没有 rank 1 dump | `producer missing != member missing`：rank 1 仍存活并卡在 `destroy_process_group()`，只是诊断生产者已停止响应 | Lab 发现并提交 [PyTorch #196968](https://github.com/pytorch/pytorch/issues/196968)，issue 仍开放；旧版后端的 C++ 提案 [#197232](https://github.com/pytorch/pytorch/pull/197232) 已于 2026-10-24 关闭，未合入 |
 | vLLM 进程存活、`/health` 返回 2xx，但 token 停止推进 | 确定性满队列使真实 EngineCore 阻塞在 `ZmqEventPublisher.publish()`；修复通过丢弃事件 batch 恢复活性 | 独立验证已有报告 [vLLM #53859](https://github.com/vllm-project/vllm/issues/53859) 和修复 [#53883](https://github.com/vllm-project/vllm/pull/53883)，不是 Lab 首次发现；截至 2026-09-21 两者仍 open |
 | torchtitan 表现为分布式 hang | 多轮 gate 去除分布式表象后，在单卡复现 FSDP2 mixed-gradient-dtype assertion | Lab 发现并提交 [PyTorch #196996](https://github.com/pytorch/pytorch/issues/196996)；截至 2026-09-21 已 triage、仍 open |
 
