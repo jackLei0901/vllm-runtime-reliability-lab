@@ -22,6 +22,15 @@ collection, or an automatic root-cause classifier.
 - **Try it in five minutes:** the [CPU-only replay](docs/V0.2_EXTERNAL_TRIAL.md) verifies the archived vLLM case where `/health` returned 2xx while token generation stalled. It does not rerun the original GPU experiment.
 - **Evidence cited upstream:** merged [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) links this repo's [FP8 validation report](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) and reproduction scripts. That is a separate operator-performance case, not the no-progress replay.
 
+## Selected upstream contributions
+
+These are merged contributions by the lab maintainer, [Yuan Lei](https://github.com/jackLei0901). They are listed separately from findings produced by the lab and do not measure adoption of this repository.
+
+- **Distributed failure cleanup:** [PyTorch #202969](https://github.com/pytorch/pytorch/pull/202969) releases temporary CUDA peer resources after a recoverable SymmetricMemory setup failure. Healthy ranks report the coordinated error without waiting for a Store timeout; the failing rank preserves its original exception.
+- **CUDA allocation ownership and reuse:** [PyTorch #201284](https://github.com/pytorch/pytorch/pull/201284) rolls back partially initialized virtual-memory mappings. [PyTorch #208167](https://github.com/pytorch/pytorch/pull/208167) keeps pinned host allocations eligible for reuse when rounding would exceed the configured per-block cache limit. In the regression, the second 5 MiB request under a 6 MiB limit needed no new underlying allocation.
+- **Request failure isolation:** [vLLM #57696](https://github.com/vllm-project/vllm/pull/57696) rejects mismatched encoder-cache hits at the request boundary. The affected request fails while EngineCore remains available for a healthy request.
+- **Native CPU inference:** [PyTorch #206970](https://github.com/pytorch/pytorch/pull/206970) adds an exact signed INT8 AVX2 fallback while preserving the oneDNN dispatch guard. It was verified on an official Windows CPU nightly against the scalar path and an INT64 reference.
+
 ## What this lab caught
 
 | Failure seen from outside | What the lab established | External result and current boundary |
