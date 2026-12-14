@@ -142,6 +142,34 @@ def to_trace(model: dict[str, Any]) -> dict[str, Any]:
                 if kind == "untimed":
                     untimed.append({"lane": pid, "track": tid, "name": fact["name"]})
                     continue
+                if kind == "possible_window":
+                    start_us = round(fact["start"] * 1_000_000)
+                    end_us = round(fact["end"] * 1_000_000)
+                    if end_us <= start_us:
+                        raise TimelineError("interval below trace resolution")
+                    # These are bounds on one sample, not two observed samples.
+                    for bound, timestamp in (
+                        ("earliest possible", start_us),
+                        ("latest possible", end_us),
+                    ):
+                        events.append(
+                            {
+                                "ph": "I",
+                                "s": "t",
+                                "pid": pid,
+                                "tid": tid,
+                                "name": f"{bound} time of one sample: {fact['name']}",
+                                "ts": timestamp,
+                                "args": {
+                                    "fact_kind": kind,
+                                    "bound_role": bound,
+                                    "window_start_us": start_us,
+                                    "window_end_us": end_us,
+                                    "one_sample_somewhere_in_window": True,
+                                },
+                            }
+                        )
+                    continue
                 event: dict[str, Any] = {
                     "ph": "I" if kind == "instant" else "X",
                     "pid": pid,
@@ -156,11 +184,6 @@ def to_trace(model: dict[str, Any]) -> dict[str, Any]:
                     event["dur"] = round((fact["end"] - fact["start"]) * 1_000_000)
                     if event["dur"] <= 0:
                         raise TimelineError("interval below trace resolution")
-                    if kind == "possible_window":
-                        event["name"] = (
-                            "Possible time of one sample (not a state): " + fact["name"]
-                        )
-                        event["args"]["window_only"] = True
                 events.append(event)
     return {
         "traceEvents": events,

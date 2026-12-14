@@ -43,17 +43,45 @@ class TimelineTests(unittest.TestCase):
         self.assertIn("4 KV-event batches dropped", cells["fix_pause"]["untimed"])
 
     def test_trace_has_no_causal_edges_or_private_fields(self) -> None:
-        trace = to_trace_events(build_timeline(PUBLISHED))
+        model = build_timeline(PUBLISHED)
+        trace = to_trace_events(model)
         phases = {event["ph"] for event in trace["traceEvents"]}
         self.assertLessEqual(phases, {"M", "I", "X"})
         windows = [
             event
             for event in trace["traceEvents"]
-            if event["name"].startswith("Possible time of one sample")
+            if event.get("args", {}).get("fact_kind") == "possible_window"
         ]
-        self.assertEqual(len(windows), 2)
+        self.assertEqual(len(windows), 4)
         self.assertEqual({event["tid"] for event in windows}, {3, 4})
-        self.assertTrue(all(event["args"]["window_only"] for event in windows))
+        self.assertTrue(all(event["pid"] == 3 for event in windows))
+        self.assertTrue(
+            all(event["ph"] == "I" and "dur" not in event for event in windows)
+        )
+        base_pause = next(
+            cell for cell in model["cells"] if cell["label"] == "base_pause"
+        )
+        expected_bounds = {
+            round(base_pause["gap"]["start"] * 1_000_000),
+            round(base_pause["release"] * 1_000_000),
+        }
+        for tid in (3, 4):
+            bounds = [event for event in windows if event["tid"] == tid]
+            self.assertEqual(len(bounds), 2)
+            self.assertEqual(
+                {event["args"]["bound_role"] for event in bounds},
+                {"earliest possible", "latest possible"},
+            )
+            self.assertEqual({event["ts"] for event in bounds}, expected_bounds)
+            start_us, end_us = min(expected_bounds), max(expected_bounds)
+            self.assertTrue(
+                all(
+                    event["args"]["window_start_us"] == start_us
+                    and event["args"]["window_end_us"] == end_us
+                    and event["args"]["one_sample_somewhere_in_window"]
+                    for event in bounds
+                )
+            )
         self.assertIn("independent runs", trace["otherData"]["lane_identity"])
         process_names = [
             event["args"]["name"]
@@ -64,7 +92,7 @@ class TimelineTests(unittest.TestCase):
         self.assertTrue(
             all(name.startswith("Independent run ") for name in process_names)
         )
-        page = render_html(build_timeline(PUBLISHED))
+        page = render_html(model)
         self.assertIn("possible time window", page)
         self.assertIn("not continuous states", page)
         self.assertIn("one\n<code>/health</code> probe", page)

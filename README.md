@@ -20,6 +20,7 @@ collection, or an automatic root-cause classifier.
 
 - **Released toolkit:** [v0.2.0](https://github.com/jackLei0901/vllm-runtime-reliability-lab/releases/tag/v0.2.0) includes bounded no-progress collection, offline verification, and a replay of published evidence.
 - **Try it in five minutes:** the [CPU-only replay](docs/V0.2_EXTERNAL_TRIAL.md) verifies the archived vLLM case where `/health` returned 2xx while token generation stalled. It does not rerun the original GPU experiment.
+- **See the failure timeline:** [the #53859 demo](docs/demos/53859-r3/README.md) separates observed no-progress intervals from the possible times of individual health and stack samples.
 - **Evidence cited upstream:** merged [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) links this repo's [FP8 validation report](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) and reproduction scripts. That is a separate operator-performance case, not the no-progress replay.
 
 ## Selected upstream contributions

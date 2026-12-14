@@ -15,7 +15,7 @@ import webbrowser
 from pathlib import Path
 
 TRACE_NAME = "timeline.trace.json"
-TRACE_SHA256 = "b7ea05a74fcdd8e688c60ec244e15c07be8edaa5d2813dbca1070eabb26aec8b"
+TRACE_SHA256 = "7125cee674bacd3b5ba43aad6c68c89340d757d6dcaa9a1dd1bd1f803d2ad977"
 ORIGIN = "https://ui.perfetto.dev"
 PORT = 9001  # Perfetto's documented command-line opener uses this port.
 

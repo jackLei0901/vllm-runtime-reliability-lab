@@ -3,8 +3,8 @@
 Open [the standalone page](timeline.html) for the four-cell comparison. The
 [trace](timeline.trace.json) can also be loaded into
 [Perfetto](https://ui.perfetto.dev/) for event-level inspection, but it is
-**not the explanatory view**: its shared axis, dense progress markers, and
-slice rendering make the failure harder to read. The inputs are the published
+**not the explanatory view**: its shared axis and dense progress markers make
+the failure harder to read. The inputs are the published
 [`vllm-zmq-backpressure-stage1-r3-20260916` replay bundle](../../../results/vllm-zmq-backpressure-stage1-r3-20260916/).
 
 The base/pause cell shows recorded progress events, a 10.07-second interval
@@ -15,7 +15,9 @@ completes faster but records four dropped event batches. The cells are
 does not establish cross-cell simultaneity or causation.
 Perfetto places them on one shared visual zero because this export uses a
 single trace time axis; that alignment is for comparison, not a common clock.
-Its possible-time windows render as slices, not continuous observed states.
+Each possible-time window renders as two boundary markers on its own track,
+not as a sustained state or two observations. The complete bounds are in both
+markers' metadata.
 Do not infer a continuous health state, synchronized cells, or causation from
 that view. Prefer the standalone page when sharing this case with a reader.
 
@@ -36,9 +38,8 @@ In the reviewed default view, Perfetto collapsed each `Independent run`
 group. To inspect the base/pause evidence, click the disclosure arrow beside
 the `Independent run 3` group. Read the progress events and observed gap on
 the token-progress track separately from the health and stack possible-time
-tracks. The collapsed summary bars cannot distinguish an observed no-progress
-interval from a range containing
-one untimed sample. Even expanded, use the standalone page for the claim and
+tracks. The possible-time bounds are instants, while the observed no-progress
+interval remains a span. Even expanded, use the standalone page for the claim and
 Perfetto only to inspect individual events.
 
 To regenerate from the committed input bundle:

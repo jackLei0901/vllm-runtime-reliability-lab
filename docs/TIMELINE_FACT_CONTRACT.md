@@ -17,7 +17,7 @@ then project onto the same closed fact vocabulary:
 | `instant` | An observation has a recorded time | Instant marker |
 | `observed_gap` | No relevant progress event observed in a bounded interval by an available producer | Solid bracket |
 | `analysis_window` | Interval selected for evaluating a verdict, not a measured fault state | Thin dotted bracket |
-| `possible_window` | One observation occurred somewhere within these bounds | Span labelled *possible time*, not continuous state |
+| `possible_window` | One observation occurred somewhere within these bounds | Two boundary instant markers on one track, not a duration or two observed samples; both carry the full bounds in their metadata |
 | `untimed` | Verified fact with no defensible time | Text/metadata, never an axis marker |
 
 Every lane declares its time origin. R3 cells are independent runs aligned to

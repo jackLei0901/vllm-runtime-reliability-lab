@@ -2296,15 +2296,33 @@
   },
   {
    "args": {
+    "bound_role": "earliest possible",
     "fact_kind": "possible_window",
-    "window_only": true
+    "one_sample_somewhere_in_window": true,
+    "window_end_us": 10360755,
+    "window_start_us": 309742
    },
-   "dur": 10051013,
-   "name": "Possible time of one sample (not a state): GET /health \u2192 2xx",
-   "ph": "X",
+   "name": "earliest possible time of one sample: GET /health \u2192 2xx",
+   "ph": "I",
    "pid": 3,
+   "s": "t",
    "tid": 3,
    "ts": 309742
+  },
+  {
+   "args": {
+    "bound_role": "latest possible",
+    "fact_kind": "possible_window",
+    "one_sample_somewhere_in_window": true,
+    "window_end_us": 10360755,
+    "window_start_us": 309742
+   },
+   "name": "latest possible time of one sample: GET /health \u2192 2xx",
+   "ph": "I",
+   "pid": 3,
+   "s": "t",
+   "tid": 3,
+   "ts": 10360755
   },
   {
    "args": {
@@ -2317,15 +2335,33 @@
   },
   {
    "args": {
+    "bound_role": "earliest possible",
     "fact_kind": "possible_window",
-    "window_only": true
+    "one_sample_somewhere_in_window": true,
+    "window_end_us": 10360755,
+    "window_start_us": 309742
    },
-   "dur": 10051013,
-   "name": "Possible time of one sample (not a state): Stack: EngineCore \u2192 ZmqEventPublisher.publish \u2192 Queue.put",
-   "ph": "X",
+   "name": "earliest possible time of one sample: Stack: EngineCore \u2192 ZmqEventPublisher.publish \u2192 Queue.put",
+   "ph": "I",
    "pid": 3,
+   "s": "t",
    "tid": 4,
    "ts": 309742
+  },
+  {
+   "args": {
+    "bound_role": "latest possible",
+    "fact_kind": "possible_window",
+    "one_sample_somewhere_in_window": true,
+    "window_end_us": 10360755,
+    "window_start_us": 309742
+   },
+   "name": "latest possible time of one sample: Stack: EngineCore \u2192 ZmqEventPublisher.publish \u2192 Queue.put",
+   "ph": "I",
+   "pid": 3,
+   "s": "t",
+   "tid": 4,
+   "ts": 10360755
   },
   {
    "args": {

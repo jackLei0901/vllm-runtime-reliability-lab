@@ -7,6 +7,7 @@
 
 - **发布版本：** [v0.2.0](https://github.com/jackLei0901/vllm-runtime-reliability-lab/releases/tag/v0.2.0) 包括无进展采集、离线验证和已发布证据的复验。
 - **五分钟无 GPU 复验：** [操作步骤](docs/V0.2_EXTERNAL_TRIAL.md) 可验证归档的 vLLM 案例：`/health` 返回 2xx，但 token 生成停止。复验不重跑原 GPU 实验。
+- **查看故障时间线：** [#53859 示例](docs/demos/53859-r3/README.md) 区分已观测的无进展区间，以及单次健康检查和栈采样的可能时间范围。
 - **上游引用：** 已合入的 [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) 直接链接了本仓库的 [FP8 验证报告](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) 和复现脚本。这是独立的算子性能案例，不是上面的无进展复验。
 
 ## 维护者的上游贡献
