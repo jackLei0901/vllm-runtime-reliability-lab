@@ -16,11 +16,17 @@ upstream issue, PR, or review result.
 This is an **alpha research tool**, not a monitoring platform, an issue
 collection, or an automatic root-cause classifier.
 
+## Start here
+
+- **Released toolkit:** [v0.2.0](https://github.com/jackLei0901/vllm-runtime-reliability-lab/releases/tag/v0.2.0) includes bounded no-progress collection, offline verification, and a replay of published evidence.
+- **Try it in five minutes:** the [CPU-only replay](docs/V0.2_EXTERNAL_TRIAL.md) verifies the archived vLLM case where `/health` returned 2xx while token generation stalled. It does not rerun the original GPU experiment.
+- **Evidence cited upstream:** merged [vLLM #59800](https://github.com/vllm-project/vllm/pull/59800) links this repo's [FP8 validation report](https://github.com/jackLei0901/vllm-runtime-reliability-lab/blob/e67366ce043f3422d806c2f78ce0b5031d05a8e9/experiments/fp8-per-token-amax-20261002/VALIDATION_20261002.md) and reproduction scripts. That is a separate operator-performance case, not the no-progress replay.
+
 ## What this lab caught
 
 | Failure seen from outside | What the lab established | External result and current boundary |
 | --- | --- | --- |
-| Flight Recorder produced a rank-0 dump but no rank-1 dump | `producer missing != member missing`: rank 1 was alive, had entered `destroy_process_group()`, and could no longer answer the dump request | Lab-originated [PyTorch #196968](https://github.com/pytorch/pytorch/issues/196968) and proposed C++ fix [#197232](https://github.com/pytorch/pytorch/pull/197232). Both remain open as of 2026-09-21. |
+| Flight Recorder produced a rank-0 dump but no rank-1 dump | `producer missing != member missing`: rank 1 was alive, had entered `destroy_process_group()`, and could no longer answer the dump request | Lab-originated [PyTorch #196968](https://github.com/pytorch/pytorch/issues/196968) remains open. The proposed legacy C++ fix [#197232](https://github.com/pytorch/pytorch/pull/197232) was closed without merging on 2026-10-24. |
 | vLLM stayed alive and `/health` returned 2xx while token progress stopped | A deterministic full event queue blocked the real EngineCore in `ZmqEventPublisher.publish()`; the fix preserved progress by dropping event batches | Independent validation of reported [vLLM #53859](https://github.com/vllm-project/vllm/issues/53859) and proposed fix [#53883](https://github.com/vllm-project/vllm/pull/53883), not a lab-originated bug. Both remain open as of 2026-09-21. |
 | A torchtitan distributed hang appeared to be a collective mismatch | Successive gates removed the distributed surface and reproduced an FSDP2 mixed-gradient-dtype assertion on one GPU | Lab-originated [PyTorch #196996](https://github.com/pytorch/pytorch/issues/196996), triaged and open as of 2026-09-21. |
 
@@ -469,7 +475,7 @@ The remaining GPU validation plan is in [`TEST_PLAN.md`](TEST_PLAN.md).
 - [`docs/ADOPTION_PLAN.md`](docs/ADOPTION_PLAN.md): focused external-reuse plan
   and scorecard.
 - [`docs/case-studies/flight-recorder-missing-rank-DRAFT.md`](docs/case-studies/flight-recorder-missing-rank-DRAFT.md):
-  unpublished #196968 case study, gated on an explicit #197232 outcome.
+  unpublished #196968 case study; #197232 closed without merging.
 - [`SECURITY.md`](SECURITY.md): privacy assumptions and reporting guidance.
 - [`CHANGELOG.md`](CHANGELOG.md): release history.
 
@@ -480,8 +486,8 @@ ships bounded no-progress
 collection, offline verification, and the no-GPU published-result replay; it is
 not a production monitor or a general cross-process joiner. Paired overhead,
 fresh KV-pressure, cross-host correlation, long-duration, and production-utility
-gates remain open. The #196968 case study remains unpublished while #197232 is
-open; an open PR is not an upstream outcome.
+gates remain open. The #196968 case study remains unpublished. The legacy C++
+proposal #197232 was closed without merging.
 
 ## License
 
