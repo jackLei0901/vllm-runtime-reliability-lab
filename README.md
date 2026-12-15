@@ -49,8 +49,13 @@ The evidence changed the conclusion in each case:
 | #196996 | A multi-rank hang requires a distributed root cause | The relevant correctness failure reduces to a local mixed-dtype contract violation |
 
 `#49869` is an independent upstream contribution and is intentionally not
-presented as a lab discovery. `#52178` is a separate lifecycle fix for which the
-lab supplied process-level validation.
+presented as a lab discovery. [vLLM PR #52178](https://github.com/vllm-project/vllm/pull/52178)
+is a separate lifecycle fix for which the lab supplied process-level validation.
+[Nabla vLLM #64](https://github.com/zhangxin81/nabla-vllm/pull/64) ported the fix
+into the downstream fork's `main`: once EngineCore has failed, a later SIGTERM
+no longer masks the nonzero exit. The fork reported 9 passing launcher tests
+after the port (5 passed and 4 failed with the tests alone). The upstream PR
+remains open.
 
 The cross-case synthesis is available in
 [Failures that never reach the supervisor](docs/FAILURES_THAT_NEVER_REACH_THE_SUPERVISOR.md).
