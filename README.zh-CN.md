@@ -62,8 +62,11 @@ health green     != serving healthy
 producer missing != participant missing
 ```
 
-`#49869` 是独立的 upstream 成果，不属于 Lab 发现；`#52178` 是 Lab 提供系统级
-验证的独立 lifecycle 修复。
+`#49869` 是独立的 upstream 成果，不属于 Lab 发现；[vLLM PR #52178](https://github.com/vllm-project/vllm/pull/52178)
+是 Lab 提供进程级验证的独立生命周期修复。[Nabla vLLM #64](https://github.com/zhangxin81/nabla-vllm/pull/64)
+已将该修复移植到下游 fork 的 `main`：EngineCore 先发生故障时，随后收到的 SIGTERM
+不会掩盖非零退出。下游报告移植后 9 项启动器测试全过，仅应用测试时为 5 项通过、4 项失败。
+vLLM 上游 PR 仍开放。
 
 四个案例的共同结构见[《没有到达 supervisor 的故障》](docs/FAILURES_THAT_NEVER_REACH_THE_SUPERVISOR.zh-CN.md)。
 
