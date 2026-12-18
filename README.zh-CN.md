@@ -66,7 +66,7 @@ producer missing != participant missing
 是 Lab 提供进程级验证的独立生命周期修复。[Nabla vLLM #64](https://github.com/zhangxin81/nabla-vllm/pull/64)
 已将该修复移植到下游 fork 的 `main`：EngineCore 先发生故障时，随后收到的 SIGTERM
 不会掩盖非零退出。下游报告移植后 9 项启动器测试全过，仅应用测试时为 5 项通过、4 项失败。
-vLLM 上游 PR 仍开放。
+该 PR 已于 2026-12-18 合入 vLLM 上游 `main`（[`d38ccb1`](https://github.com/vllm-project/vllm/commit/d38ccb1d6155b331419cab05d31ef1028a550087)）。
 
 四个案例的共同结构见[《没有到达 supervisor 的故障》](docs/FAILURES_THAT_NEVER_REACH_THE_SUPERVISOR.zh-CN.md)。
 
