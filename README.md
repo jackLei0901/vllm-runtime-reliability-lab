@@ -55,7 +55,7 @@ is a separate lifecycle fix for which the lab supplied process-level validation.
 into the downstream fork's `main`: once EngineCore has failed, a later SIGTERM
 no longer masks the nonzero exit. The fork reported 9 passing launcher tests
 after the port (5 passed and 4 failed with the tests alone). The upstream PR
-remains open.
+was merged into vLLM `main` on 2026-12-18 ([`d38ccb1`](https://github.com/vllm-project/vllm/commit/d38ccb1d6155b331419cab05d31ef1028a550087)).
 
 The cross-case synthesis is available in
 [Failures that never reach the supervisor](docs/FAILURES_THAT_NEVER_REACH_THE_SUPERVISOR.md).
